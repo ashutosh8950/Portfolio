@@ -2069,11 +2069,10 @@ Open to Applied ML / Computer Vision / AI Engineer roles
               <a href="https://github.com/ashutosh8950/fake-news-detector" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
                 <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               </a>
-              <a href="https://huggingface.co/GuptaAshutosh/truthscan-fake-news-distilbert" target="_blank" rel="noopener noreferrer" class="project-link" title="HuggingFace Model">🤗</a>
             </div>
           </div>
           <div class="project-preview image-preview truthscan-preview">
-            <img src="assets/truthscan-workbench.png" alt="TruthScan workbench showing an analyzed article with highlighted driver words, a model ruler, and fact-check case cards in a violet interface" width="1200" height="352" loading="lazy" decoding="async" />
+            <img src="assets/truthscan-card.png" alt="TruthScan workbench showing an analyzed article with highlighted driver words, a model ruler, and fact-check case cards in a violet interface" width="1200" height="662" loading="lazy" decoding="async" />
             <span class="project-preview-caption">Live TruthScan dashboard</span>
           </div>
           <div class="project-body">
@@ -2088,19 +2087,18 @@ Open to Applied ML / Computer Vision / AI Engineer roles
             <div class="project-actions">
               <a href="https://truthscan-fake-news-detector.onrender.com" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open live demo for TruthScan">🟢 Live Demo</a>
               <a href="https://github.com/ashutosh8950/fake-news-detector" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open GitHub repository for TruthScan">💻 GitHub</a>
-              <a href="https://huggingface.co/GuptaAshutosh/truthscan-fake-news-distilbert" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open the external Hugging Face model for TruthScan">🤗 Hugging Face Model</a>
               <a href="https://github.com/ashutosh8950/fake-news-detector/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open the TruthScan model card">📄 Model card</a>
             </div>
             <div class="project-case-metrics project-card-metrics" aria-label="TruthScan headline metrics">
-              <div class="project-metric"><strong>96.39%</strong><span>Grouped in-domain accuracy</span></div>
-              <div class="project-metric"><strong>48.68%</strong><span>Indian pilot balanced accuracy</span></div>
-              <div class="project-metric"><strong>5</strong><span>Calibrated models</span></div>
+              <div class="project-metric"><strong>96.39%</strong><span>Grouped accuracy</span></div>
+              <div class="project-metric"><strong>48.68%</strong><span>Indian pilot</span></div>
+              <div class="project-metric"><strong>5</strong><span>Models</span></div>
               <div class="project-metric"><strong>3,653</strong><span>Held-out articles</span></div>
             </div>
             <details class="project-case-study">
               <summary>Read technical case study</summary>
               <div class="project-case-grid">
-                <div class="project-case-point"><strong>Problem</strong><span>News classification needs both strong language understanding and a practical API workflow that can explain confidence and scale beyond a notebook.</span></div>
+                <div class="project-case-point"><strong>Problem</strong><span>News classification needs a model that explains its confidence and reports honestly where it fails, not just a high accuracy number.</span></div>
                 <div class="project-case-point"><strong>Model strategy</strong><span>Used bigram TF-IDF features with five calibrated classical ML models and averaged calibrated probabilities to produce a confidence-aware ensemble. A separate fact-check layer finds existing fact-checks by other organizations; it does not verify claims.</span></div>
                 <div class="project-case-point"><strong>Production layer</strong><span>Added FastAPI analysis, health, metrics, and model-information routes with Pydantic validation, SlowAPI rate limiting, structured logging, Docker packaging, and Render deployment.</span></div>
                 <div class="project-case-point"><strong>Interview focus</strong><span>Shortcut learning, grouped evaluation versus random split, calibration (Brier and ECE), out-of-domain testing, and the limits of fact-check lookup.</span></div>
@@ -2109,7 +2107,7 @@ Open to Applied ML / Computer Vision / AI Engineer roles
               <div class="project-case-flow" aria-label="TruthScan machine learning pipeline">
                 <span>Article input</span><b>→</b><span>spaCy cleaning</span><b>→</b><span>TF-IDF features</span><b>→</b><span>5 calibrated models</span><b>→</b><span>Probability average</span><b>→</b><span>FastAPI response</span>
               </div>
-              <p class="project-case-note"><strong>Production details:</strong> The ensemble endpoint is limited to 10 requests per minute per IP, while deep analysis is limited to 5 requests per minute per IP. Confidence represents calibrated probability on the project’s evaluation distribution, not factual certainty.</p>
+              <p class="project-case-note"><strong>Production details:</strong> The ensemble endpoint is limited to 10 requests per minute per IP. Confidence is a calibrated probability on the project's evaluation distribution, not factual certainty.</p>
               <p class="project-case-note"><strong>Responsible-use note:</strong> TruthScan scores writing-style similarity to one news dataset. It is close to chance on other sources and does not verify claims. The fact-check layer only finds existing fact-checks of similar claims.</p>
             </details>
           </div>
@@ -2125,7 +2123,6 @@ Open to Applied ML / Computer Vision / AI Engineer roles
             <span class="tech-tag">pytest</span>
             <span class="tech-tag">Uvicorn/Gunicorn</span>
             <span class="tech-tag">Docker</span>
-            <span class="tech-tag">Hugging Face</span>
             <span class="tech-tag">Render</span>
           </div>
         </div>
