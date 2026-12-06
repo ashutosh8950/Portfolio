@@ -1604,8 +1604,8 @@ Open to Applied ML / Computer Vision / AI Engineer roles
           <span class="stat-label">Live Demos</span>
         </div>
         <div class="stat-item">
-          <span class="stat-num">98.4</span>
-          <span class="stat-label">Fake News Held-Out Accuracy</span>
+          <span class="stat-num">96.4</span>
+          <span class="stat-label">TruthScan grouped in-domain accuracy</span>
         </div>
         <div class="stat-item">
           <span class="stat-num">2026</span>
@@ -2073,47 +2073,49 @@ Open to Applied ML / Computer Vision / AI Engineer roles
             </div>
           </div>
           <div class="project-preview image-preview truthscan-preview">
-            <img src="assets/fake-news-detector-dashboard.png" alt="TruthScan fake news detector dashboard showing the red-black article analysis interface, usage metrics, and ensemble workflow" width="1200" height="352" loading="lazy" decoding="async" />
+            <img src="assets/fake-news-detector-dashboard.png" alt="TruthScan workbench showing an analyzed article with highlighted driver words, a model ruler, and fact-check case cards in a violet interface" width="1200" height="352" loading="lazy" decoding="async" />
             <span class="project-preview-caption">Live TruthScan dashboard</span>
           </div>
           <div class="project-body">
             <div class="project-badge">🟢 Deployed on Render</div>
             <h3 class="project-name">TruthScan — Fake News Detector</h3>
-            <p class="project-desc">Deployed fake-news detection system using spaCy NLP preprocessing, bigram TF-IDF features, and a five-model calibrated probability ensemble evaluated on unseen articles.</p>
+            <p class="project-desc">Fake-news style detector built around honest evaluation: a five-model calibrated ensemble scores writing-style similarity to a news dataset, a lookup finds existing fact-checks, and a model card documents where it fails.</p>
             <ul class="project-highlights">
-              <li>Built a five-model calibrated ensemble from 24,353 labeled articles, using 20,700 records for training and 3,653 for held-out evaluation</li>
-              <li>Achieved 98.44% held-out accuracy with a 0.013835 Brier score by averaging calibrated class probabilities</li>
-              <li>Productionized the NLP pipeline and FastAPI service with spaCy preprocessing, bigram TF-IDF, Pydantic validation, rate limiting, Docker, and Render deployment</li>
+              <li>Built a five-model calibrated ensemble from 24,353 labeled articles; reached 96.39% grouped in-domain accuracy on 3,653 held-out articles (Brier 0.035, ECE 0.013), with duplicate groups kept apart.</li>
+              <li>Measured the limits instead of hiding them: on a small 63-row Indian news pilot the style model scored 48.68% balanced accuracy (near chance), and dateline tests showed it partly learns source style.</li>
+              <li>Added a Google Fact Check lookup with an entity-aware relevance filter, a Logistic Regression word explanation, short-text abstain, a protected monitoring endpoint, a model card, FastAPI with Pydantic validation, rate limiting, Docker, CI and Render deployment.</li>
             </ul>
             <div class="project-actions">
               <a href="https://truthscan-fake-news-detector.onrender.com" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open live demo for TruthScan">🟢 Live Demo</a>
               <a href="https://github.com/ashutosh8950/fake-news-detector" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open GitHub repository for TruthScan">💻 GitHub</a>
               <a href="https://huggingface.co/GuptaAshutosh/truthscan-fake-news-distilbert" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open the external Hugging Face model for TruthScan">🤗 Hugging Face Model</a>
+              <a href="https://github.com/ashutosh8950/fake-news-detector/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open the TruthScan model card">📄 Model card</a>
             </div>
             <div class="project-case-metrics project-card-metrics" aria-label="TruthScan headline metrics">
-              <div class="project-metric"><strong>98.44%</strong><span>Held-out accuracy</span></div>
-              <div class="project-metric"><strong>24,353</strong><span>Labeled articles</span></div>
+              <div class="project-metric"><strong>96.39%</strong><span>Grouped in-domain accuracy</span></div>
+              <div class="project-metric"><strong>48.68%</strong><span>Indian pilot balanced accuracy</span></div>
               <div class="project-metric"><strong>5</strong><span>Calibrated models</span></div>
-              <div class="project-metric"><strong>3,653</strong><span>Unseen articles</span></div>
+              <div class="project-metric"><strong>3,653</strong><span>Held-out articles</span></div>
             </div>
             <details class="project-case-study">
               <summary>Read technical case study</summary>
               <div class="project-case-grid">
                 <div class="project-case-point"><strong>Problem</strong><span>News classification needs both strong language understanding and a practical API workflow that can explain confidence and scale beyond a notebook.</span></div>
-                <div class="project-case-point"><strong>Model strategy</strong><span>Used bigram TF-IDF features with five calibrated classical ML models and averaged calibrated probabilities to produce a confidence-aware ensemble.</span></div>
+                <div class="project-case-point"><strong>Model strategy</strong><span>Used bigram TF-IDF features with five calibrated classical ML models and averaged calibrated probabilities to produce a confidence-aware ensemble. A separate fact-check layer finds existing fact-checks by other organizations; it does not verify claims.</span></div>
                 <div class="project-case-point"><strong>Production layer</strong><span>Added FastAPI analysis, health, metrics, and model-information routes with Pydantic validation, SlowAPI rate limiting, structured logging, Docker packaging, and Render deployment.</span></div>
-                <div class="project-case-point"><strong>Interview focus</strong><span>Dataset construction, leakage checks, precision versus recall, threshold selection, model comparison, and responsible interpretation of reported accuracy.</span></div>
+                <div class="project-case-point"><strong>Interview focus</strong><span>Shortcut learning, grouped evaluation versus random split, calibration (Brier and ECE), out-of-domain testing, and the limits of fact-check lookup.</span></div>
               </div>
               <p class="project-case-note"><strong>Production ensemble:</strong> Logistic Regression, Decision Tree, Gradient Boosting, Multinomial Naive Bayes, and Linear SVC.</p>
               <div class="project-case-flow" aria-label="TruthScan machine learning pipeline">
                 <span>Article input</span><b>→</b><span>spaCy cleaning</span><b>→</b><span>TF-IDF features</span><b>→</b><span>5 calibrated models</span><b>→</b><span>Probability average</span><b>→</b><span>FastAPI response</span>
               </div>
               <p class="project-case-note"><strong>Production details:</strong> The ensemble endpoint is limited to 10 requests per minute per IP, while deep analysis is limited to 5 requests per minute per IP. Confidence represents calibrated probability on the project’s evaluation distribution, not factual certainty.</p>
-              <p class="project-case-note"><strong>Responsible-use note:</strong> TruthScan estimates whether an article resembles patterns learned from its dataset; it does not independently verify claims against live external sources. DistilBERT is available as an optional external Hugging Face integration, while the deployed path primarily uses the calibrated scikit-learn ensemble.</p>
+              <p class="project-case-note"><strong>Responsible-use note:</strong> TruthScan scores writing-style similarity to one news dataset. It is close to chance on other sources and does not verify claims. The fact-check layer only finds existing fact-checks of similar claims.</p>
             </details>
           </div>
           <div class="project-footer">
             <span class="tech-tag">FastAPI</span>
+            <span class="tech-tag">Fact Check API</span>
             <span class="tech-tag">TF-IDF</span>
             <span class="tech-tag">Calibrated Ensemble</span>
             <span class="tech-tag">scikit-learn</span>
@@ -3071,7 +3073,7 @@ Open to Applied ML / Computer Vision / AI Engineer roles
         if (e.isIntersecting) {
           const nums = e.target.querySelectorAll('.stat-num');
           const data = [
-            [6, ''], [4, '+'], [98.4, '%'], [2026, '']
+            [6, ''], [4, '+'], [96.4, '%'], [2026, '']
           ];
           nums.forEach((n, i) => animateCounter(n, data[i][0], data[i][1]));
           statsObserver.unobserve(e.target);
