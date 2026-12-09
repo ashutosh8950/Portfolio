@@ -2079,7 +2079,7 @@ Open to Applied ML / Computer Vision / AI Engineer roles
             <h3 class="project-name">TruthScan — Fake News Detector</h3>
             <p class="project-desc">Fake-news style detector built around honest evaluation: a five-model calibrated ensemble scores writing-style similarity to a news dataset, a lookup finds existing fact-checks, and a model card documents where it fails.</p>
             <ul class="project-highlights">
-              <li>Built a five-model calibrated ensemble from 24,353 labeled articles; reached 96.39% grouped in-domain accuracy on 3,653 held-out articles (Brier 0.035, ECE 0.013), with duplicate groups kept apart.</li>
+              <li>Built a five-model calibrated ensemble from 24,353 labeled articles; on a stricter nested grouped evaluation (selected Decision Tree) it reached 96.39% accuracy on 3,653 held-out articles (Brier 0.035, ECE 0.013), with duplicate groups kept apart.</li>
               <li>Measured the limits instead of hiding them: on a small 63-row Indian news pilot the style model scored 48.68% balanced accuracy (near chance), and dateline tests showed it partly learns source style.</li>
               <li>Added a Google Fact Check lookup with an entity-aware relevance filter, a Logistic Regression word explanation, short-text abstain, a protected monitoring endpoint, a model card, FastAPI with Pydantic validation, rate limiting, Docker, CI and Render deployment.</li>
             </ul>
