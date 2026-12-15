@@ -1198,6 +1198,9 @@
     .project-preview.image-preview { height: 170px; padding: 0; align-items: stretch; justify-content: stretch; background: var(--bg3); }
     .project-preview.image-preview::before { display: none; }
     .project-preview.image-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transform: scale(1.01); transition: transform 0.35s ease, filter 0.35s ease; }
+    .project-preview.image-preview.resume-screener-preview { height: auto; aspect-ratio: 16 / 9; }
+    .project-preview.image-preview.resume-screener-preview img.resume-screener-result-image { height: auto; aspect-ratio: 16 / 9; object-fit: contain; transform: none; }
+    .project-card:hover .project-preview.resume-screener-preview img.resume-screener-result-image { transform: none; }
     .project-card:hover .project-preview.image-preview img { transform: scale(1.045); filter: brightness(1.08); }
     .project-preview.truthscan-preview img { object-position: center center; transform: scale(1); }
     .project-card:hover .project-preview.truthscan-preview img { transform: scale(1.02); }
@@ -2013,8 +2016,8 @@ Open to Applied ML / Computer Vision / AI Engineer roles
               </a>
             </div>
           </div>
-          <div class="project-preview image-preview">
-            <img src="assets/resume-screener-dashboard.png" alt="AI Resume Screener dashboard with animated score tiles, a decision ring, and requirement evidence tables" width="1920" height="1080" loading="lazy" decoding="async" />
+          <div class="project-preview image-preview resume-screener-preview">
+            <img class="resume-screener-result-image" src="assets/resume-screener-result.png" alt="Redesigned match profile with a 0-100 scale, cutoff ticks, and sub-score ledger" width="1920" height="1080" loading="lazy" decoding="async" />
             <span class="project-preview-caption">Live dashboard preview</span>
           </div>
           <div class="project-body">
@@ -2023,10 +2026,10 @@ Open to Applied ML / Computer Vision / AI Engineer roles
             <p class="project-desc">Deployed resume ↔ job-description matcher with requirement-level evidence, skill-gap analysis, optional Gemini suggestions, and three analysis modes.</p>
             <ul class="project-highlights">
               <li>Heuristic score: 55% semantic (FastEmbed/ONNX MiniLM), 30% technical skill coverage, 7.5% keyword, 7.5% TF-IDF; weights are hand-chosen, not validated on labelled data</li>
-              <li>Strong, Partial, and Gap evidence tables show the matched resume text for each requirement, with rule-based suggestions</li>
-              <li>Single Analysis, Batch Mode for 2–6 jobs, and Bulk Resumes for up to 10 PDFs with ranked leaderboard and formula-safe CSV export</li>
+              <li>Evidence rows group Strong, Partial, and Gap matches with Partial/Strong threshold markers; optional "Preferred" skills are noted as not counted</li>
+              <li>Single Analysis, Batch Mode for 2–6 jobs, and Bulk Resumes for up to 10 PDFs with ranked cards for Batch and Bulk and formula-safe CSV export</li>
               <li>A 192 MB free-memory guard falls back to skill/keyword/TF-IDF scoring when memory is low (Render free tier has 512 MB; peak memory not benchmarked); optional Gemini suggestions remain available</li>
-              <li>Dark purple-accent UI with animated score ring and tiles, evidence score bars, scanning spinner, and cleaned JD bullet glyphs; 111 passing tests (1 skipped), GitHub Actions CI, and ruff lint</li>
+              <li>Redesigned result profile with a 0-100 scale, cutoff ticks, and sub-score ledger; 125 passed, 1 skipped, GitHub Actions CI, and ruff lint</li>
             </ul>
             <div class="project-actions">
               <a href="https://ai-resume-screener-w6h3.onrender.com" target="_blank" rel="noopener noreferrer" class="project-action" aria-label="Open live demo for Resume Screener">🟢 Live Demo</a>
@@ -2376,7 +2379,7 @@ Open to Applied ML / Computer Vision / AI Engineer roles
         <div class="proof-card reveal reveal-delay-1">
           <h3>GitHub Activity</h3>
           <p>18 public repositories, 6 highlighted projects — built and shipped.</p>
-          <p class="proof-updated">Snapshot: September 2026</p>
+          <p class="proof-updated">Snapshot: December 2026</p>
           <div class="gh-stats">
             <div class="gh-stat"><span class="gh-stat-val">18</span><span class="gh-stat-lbl">Public Repos</span></div>
             <div class="gh-stat"><span class="gh-stat-val">10</span><span class="gh-stat-lbl">Stars Earned</span></div>
@@ -2386,10 +2389,10 @@ Open to Applied ML / Computer Vision / AI Engineer roles
           <div class="gh-recent-wrap">
             <h4 class="gh-recent-title">Recent activity</h4>
             <ul id="gh-recent" class="gh-recent">
-              <li><a href="https://github.com/ashutosh8950/ai-resume-screener" target="_blank" rel="noopener noreferrer">ai-resume-screener</a><span>Oct 8, 2026</span></li>
-              <li><a href="https://github.com/ashutosh8950/Portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a><span>Oct 8, 2026</span></li>
+              <li><a href="https://github.com/ashutosh8950/ai-resume-screener" target="_blank" rel="noopener noreferrer">ai-resume-screener</a><span>Dec 14, 2026</span></li>
+              <li><a href="https://github.com/ashutosh8950/Portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a><span>Dec 12, 2026</span></li>
+              <li><a href="https://github.com/ashutosh8950/TaskPilot" target="_blank" rel="noopener noreferrer">TaskPilot</a><span>Dec 1, 2026</span></li>
               <li><a href="https://github.com/ashutosh8950/AI-AutoReply-Chatbot" target="_blank" rel="noopener noreferrer">AI-AutoReply-Chatbot</a><span>Oct 6, 2026</span></li>
-              <li><a href="https://github.com/ashutosh8950/TaskPilot" target="_blank" rel="noopener noreferrer">TaskPilot</a><span>Oct 6, 2026</span></li>
               <li><a href="https://github.com/ashutosh8950/shieldai-fraud-detection" target="_blank" rel="noopener noreferrer">shieldai-fraud-detection</a><span>Oct 6, 2026</span></li>
             </ul>
           </div>
