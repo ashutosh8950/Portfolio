@@ -1198,6 +1198,9 @@
     .project-preview.image-preview { height: 170px; padding: 0; align-items: stretch; justify-content: stretch; background: var(--bg3); }
     .project-preview.image-preview::before { display: none; }
     .project-preview.image-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transform: scale(1.01); transition: transform 0.35s ease, filter 0.35s ease; }
+    .project-preview.image-preview.resume-screener-preview { height: auto; aspect-ratio: 16 / 9; }
+    .project-preview.image-preview.resume-screener-preview img.resume-screener-result-image { height: auto; aspect-ratio: 16 / 9; object-fit: contain; transform: none; }
+    .project-card:hover .project-preview.resume-screener-preview img.resume-screener-result-image { transform: none; }
     .project-card:hover .project-preview.image-preview img { transform: scale(1.045); filter: brightness(1.08); }
     .project-preview.truthscan-preview img { object-position: center center; transform: scale(1); }
     .project-card:hover .project-preview.truthscan-preview img { transform: scale(1.02); }
@@ -2013,8 +2016,8 @@ Open to Applied ML / Computer Vision / AI Engineer roles
               </a>
             </div>
           </div>
-          <div class="project-preview image-preview">
-            <img src="assets/resume-screener-result.png" alt="Redesigned match profile with a 0-100 scale, cutoff ticks, and sub-score ledger" width="1920" height="1080" loading="lazy" decoding="async" />
+          <div class="project-preview image-preview resume-screener-preview">
+            <img class="resume-screener-result-image" src="assets/resume-screener-result.png" alt="Redesigned match profile with a 0-100 scale, cutoff ticks, and sub-score ledger" width="1920" height="1080" loading="lazy" decoding="async" />
             <span class="project-preview-caption">Live dashboard preview</span>
           </div>
           <div class="project-body">
